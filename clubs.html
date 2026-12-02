@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Academy Membership for golf clubs: from first swing to full member</title>
+<meta name="description" content="A clear pathway for your golf club's academy, with an app that shows every beginner their progress and shows your club who is staying.">
+<style>
+  :root{
+    --bg:#f8f7f3; --card:#ffffff; --ink:#1d2420; --muted:#5b625e;
+    --green:#2b7857; --green-dark:#1f5c42; --green-soft:#e6f2ec;
+    --sand:#efe6d2; --border:#e3e1da;
+    --r-lg:22px; --r-btn:12px; --max:1080px;
+    /* Golf Pathway and Golf Gems tier colours (#507, approved 2 Dec 2026) */
+    --mint:#9FDCC0; --fern:#4C9A5A; --forest:#1E5A3A;
+    --sky:#7CC6EE; --cobalt:#1F5FBF; --indigo:#3E2C8F;
+    --bronze:#A86A32; --silver:#9AA3AE; --gold:#D4A419;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;line-height:1.55}
+  a{color:var(--green)}
+  a:hover{color:var(--green-dark)}
+  img,svg{max-width:100%}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--card);padding:10px 14px;border-radius:var(--r-btn);z-index:10}
+  .skip:focus{left:8px}
+  :focus-visible{outline:3px solid var(--green);outline-offset:3px}
+  [id]{scroll-margin-top:76px}
+
+  header.site{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:5}
+  header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:650;font-size:18px;white-space:nowrap}
+  .brand svg{flex:none}
+  nav.top ul{list-style:none;margin:0;padding:0;display:flex;gap:2px}
+  nav.top a{display:inline-flex;align-items:center;min-height:44px;padding:0 11px;border-radius:var(--r-btn);text-decoration:none;color:var(--ink);font-size:15px;white-space:nowrap}
+  nav.top a:hover{background:var(--bg)}
+  nav.top a.cta{background:var(--green);color:#fff;font-weight:600}
+  nav.top a.cta:hover{background:var(--green-dark)}
+  @media (max-width:860px){ nav.top li:not(.keep){display:none} }
+  @media (max-width:380px){ .brand{font-size:16px} nav.top a.cta{padding:0 10px;font-size:14px} }
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--r-btn);font-weight:600;text-decoration:none;font-size:16px;text-align:center}
+  .btn-primary{background:var(--green);color:#fff}
+  .btn-primary:hover{background:var(--green-dark);color:#fff}
+  .btn-ghost{background:transparent;color:var(--green);border:2px solid var(--green)}
+  .btn-ghost:hover{background:var(--green-soft)}
+  .btns{display:flex;gap:12px;flex-wrap:wrap}
+
+  .hero{padding:64px 0 56px;background:linear-gradient(180deg,var(--card) 0%,var(--bg) 100%)}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin:0 0 12px}
+  h1{font-size:clamp(34px,5.2vw,54px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;font-weight:700}
+  .lede{font-size:clamp(18px,2vw,21px);color:var(--muted);margin:0 0 28px;max-width:34em}
+  .stages-strip{display:flex;gap:8px;flex-wrap:wrap;margin-top:28px;padding:0;list-style:none}
+  .stages-strip li{background:var(--sand);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600}
+  .stages-strip li.end{background:var(--green);color:#fff}
+  @media (max-width:860px){ .hero{padding:44px 0 44px} .hero .wrap{grid-template-columns:1fr;gap:36px} }
+
+  /* Phone illustration */
+  .phone-wrap{display:flex;justify-content:center}
+  .phone{width:290px;max-width:100%;background:#111;border-radius:40px;padding:10px;box-shadow:0 20px 50px rgba(20,40,30,.18)}
+  .screen{background:var(--bg);border-radius:31px;overflow:hidden}
+  .p-head{background:#1f4d3a;color:#fff;font-weight:650;font-size:14px;padding:22px 14px 12px}
+  .p-body{padding:10px 12px 8px;background:#fff}
+  .p-next{background:#edf3ef;border-radius:14px;padding:10px 12px;margin-bottom:12px}
+  .p-next p{margin:0}
+  .p-scheme{font-size:11px;color:var(--muted)}
+  .p-tier{font-size:19px;font-weight:700;color:var(--cobalt);margin:4px 0 6px !important}
+  .p-target{font-size:12px}
+  .p-away{font-size:12px;font-weight:700;color:var(--green);margin-top:4px !important}
+  .p-dots{display:flex;justify-content:space-between;margin-bottom:12px}
+  .p-dots span{display:flex;gap:3px}
+  .p-dots i{display:block;width:17px;height:17px;border-radius:50%;border:2px solid transparent}
+  .p-dots i.o{background:#fff}
+  .p-dots small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
+  .p-label{font-size:11px;font-weight:700;margin:0 0 6px}
+  .p-chart{display:block;width:100%;height:84px;border-radius:4px}
+  .p-chart-labels{display:flex;justify-content:space-between;font-size:10px;font-weight:700;margin-top:3px}
+  .p-last{font-size:11px;margin:8px 0 0}
+  .app-nav{display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--border);padding:10px 0 14px;font-size:10px;color:var(--muted)}
+  .app-nav b{color:var(--green);font-weight:600}
+  .caption{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+
+  section{padding:72px 0}
+  @media (max-width:560px){ section{padding:52px 0} }
+  section.alt{background:var(--card)}
+  section.sand{background:var(--sand)}
+  h2{font-size:clamp(28px,3.6vw,38px);line-height:1.15;letter-spacing:-.01em;margin:0 0 14px;font-weight:700}
+  .intro{font-size:19px;color:var(--muted);max-width:40em;margin:0 0 36px}
+  .grid{display:grid;gap:18px}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:900px){ .g4{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:600px){ .g4,.g3,.g2{grid-template-columns:1fr} }
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px}
+  section.alt .card{background:var(--bg);border-color:transparent}
+  .card h3{font-size:19px;margin:0 0 6px}
+  .card p{margin:0;color:var(--muted);font-size:16px}
+  .num{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;margin-bottom:12px}
+  .stage-card .label{font-size:13px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding:0;list-style:none}
+  .chips li{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;background:var(--bg);border-radius:999px;padding:4px 10px 4px 6px}
+  section:not(.alt) .chips li{background:var(--bg)}
+  .stage-card .chips li{background:var(--green-soft)}
+  .chips i{display:block;width:14px;height:14px;border-radius:50%;flex:none}
+  .note{font-size:15px;color:var(--muted);margin-top:20px}
+  .gems-card{margin-top:18px}
+
+  .feature-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+  .feature-list li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start}
+  .feature-list svg{margin-top:3px;color:var(--green)}
+  .feature-list b{display:block}
+  .feature-list span{color:var(--muted);font-size:16px}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  @media (max-width:860px){ .split{grid-template-columns:1fr;gap:36px} }
+
+  .dash{background:var(--card);border-radius:var(--r-lg);padding:22px;box-shadow:0 12px 36px rgba(20,40,30,.10);border:1px solid var(--border);max-width:460px;margin:0 auto}
+  .dash h4{margin:0 0 4px;font-size:16px}
+  .dash .sub{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .wk{display:flex;align-items:flex-end;gap:10px;height:120px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+  .wk div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+  .wk .medal{font-size:11px;font-weight:700;background:var(--sand);border-radius:999px;padding:1px 7px}
+  .wk .bar{width:100%;background:var(--green);border-radius:6px 6px 0 0}
+  .wk-labels{display:flex;gap:10px;font-size:11px;color:var(--muted);margin-top:6px}
+  .wk-labels span{flex:1;text-align:center}
+  .attn{margin-top:16px;border-top:1px solid var(--border);padding-top:14px}
+  .attn p{margin:0 0 8px;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+  .attn p span:last-child{color:var(--muted)}
+
+  .card .stat{font-size:clamp(40px,6vw,60px);font-weight:700;color:var(--green);line-height:1;margin:0 0 8px}
+  .source{font-size:13px;color:var(--muted)}
+
+  /* Prices */
+  .price-card{text-align:left}
+  .price-card .band{font-size:13px;font-weight:700;color:var(--green);text-transform:uppercase;letter-spacing:.06em;margin:0 0 4px}
+  .price-card .players{font-size:17px;font-weight:600;color:var(--ink);margin:0 0 12px}
+  .price-card .price{font-size:40px;font-weight:700;line-height:1;color:var(--ink);margin:0 0 4px}
+  .price-card .per{font-size:14px;color:var(--muted);margin:0}
+  .rules{margin:28px 0 0;padding-left:22px;color:var(--muted);max-width:46em}
+  .rules li{margin-bottom:6px}
+
+  .founding{background:var(--green);color:#fff;border-radius:28px;padding:44px}
+  .founding h2{color:#fff}
+  .founding ul{margin:0 0 24px;padding-left:22px;font-size:18px}
+  .founding li{margin-bottom:6px}
+  .founding .btn{background:#fff;color:var(--green-dark)}
+  .founding .btn:hover{background:var(--sand)}
+  .founding .small{color:#d8ece2;font-size:15px;margin:0 0 24px}
+  @media (max-width:560px){ .founding{padding:28px 22px} }
+
+  .contact-card{background:var(--card);border-radius:var(--r-lg);padding:32px;border:1px solid var(--border)}
+  section.alt .contact-card{background:var(--bg);border-color:transparent}
+  .contact-card dl{margin:0 0 24px;display:grid;grid-template-columns:auto 1fr;gap:8px 18px}
+  .contact-card dt{color:var(--muted)}
+  .contact-card dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+  @media (max-width:560px){ .contact-card{padding:24px} }
+
+  footer{background:#1d2420;color:#c9cfcb;padding:40px 0;font-size:14px}
+  footer a{color:#fff}
+  footer p{margin:0 0 10px;max-width:60em}
+  footer .links{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px}
+  footer .links a{display:inline-flex;align-items:center;min-height:44px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Academy Membership, back to the top">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#2b7857"/><path d="M13 8v16" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M13 8.5l8 3.2-8 3.2z" fill="#efe6d2"/><ellipse cx="16" cy="24.5" rx="7" ry="1.8" fill="#efe6d2" opacity=".9"/></svg>
+      Academy Membership
+    </a>
+    <nav class="top" aria-label="On this page">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#club-pro">For Club Pros</a></li>
+        <li><a href="#prices">Prices</a></li>
+        <li><a href="#families">Safe for families</a></li>
+        <li class="keep"><a class="cta" href="#contact">Book a demo</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">For golf club academies</p>
+      <h1>From first swing to full member</h1>
+      <p class="lede">A clear pathway for your club's academy, with an app that shows every beginner their progress, and shows your club who is staying.</p>
+      <div class="btns">
+        <a class="btn btn-primary" href="#contact">Book a 20-minute demo</a>
+        <a class="btn btn-ghost" href="#prices">See prices</a>
+      </div>
+      <ul class="stages-strip" aria-label="The pathway">
+        <li>First 3 holes</li><li>First 6 holes</li><li>First 9 holes</li><li class="end">Full member</li>
+      </ul>
+    </div>
+    <div class="phone-wrap">
+      <figure style="margin:0">
+        <div class="phone" role="img" aria-label="Illustration of a player's Home screen in the app: Golf Pathway, First 6 holes. Next tier Cobalt, 20 over par or better, 3 strokes away. Tiers earned so far, and a chart of recent scores against the tier targets.">
+          <div class="screen" aria-hidden="true">
+            <div class="p-head">Hillside Golf Club</div>
+            <div class="p-body">
+              <div class="p-next">
+                <p class="p-scheme">Golf Pathway · First 6 holes</p>
+                <p class="p-tier">Next: Cobalt</p>
+                <p class="p-target">20 over par or better</p>
+                <p class="p-away">3 strokes away</p>
+              </div>
+              <div class="p-dots">
+                <div><span><i style="background:var(--mint)"></i><i style="background:var(--fern)"></i><i style="background:var(--forest)"></i></span><small>First 3</small></div>
+                <div><span><i style="background:var(--sky)"></i><i class="o" style="border-color:var(--cobalt)"></i><i class="o" style="border-color:var(--indigo)"></i></span><small>First 6</small></div>
+                <div><span><i class="o" style="border-color:var(--bronze)"></i><i class="o" style="border-color:var(--silver)"></i><i class="o" style="border-color:var(--gold)"></i></span><small>First 9</small></div>
+              </div>
+              <p class="p-label">Your scores · First 6 holes</p>
+              <svg class="p-chart" viewBox="0 0 260 100" preserveAspectRatio="none">
+                <rect width="260" height="100" fill="#edf3ef"/>
+                <line x1="0" y1="45" x2="260" y2="45" stroke="#7CC6EE" stroke-width="1.8" stroke-dasharray="5 4"/>
+                <line x1="0" y1="80" x2="260" y2="80" stroke="#1F5FBF" stroke-width="1.6" stroke-dasharray="5 4"/>
+                <polyline points="20,12 70,30 120,55 170,62 225,38" fill="none" stroke="#888" stroke-width="1.6"/>
+                <circle cx="20" cy="12" r="6" fill="#bbb"/><circle cx="70" cy="30" r="6" fill="#bbb"/>
+                <circle cx="120" cy="55" r="6" fill="#7CC6EE"/><circle cx="170" cy="62" r="6" fill="#7CC6EE"/>
+                <circle cx="225" cy="38" r="6" fill="#bbb"/>
+              </svg>
+              <div class="p-chart-labels"><span style="color:#2f87b8">Sky ✓</span><span style="color:#1F5FBF">Cobalt: next</span></div>
+              <p class="p-last">Last round: 23 over · Front Nine</p>
+            </div>
+            <div class="app-nav"><b>Home</b><span>Log</span><span>Progress</span><span>Groups</span></div>
+          </div>
+        </div>
+        <figcaption class="caption">Illustration, not an exact copy. The club and its players are invented.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<section class="alt" aria-labelledby="problem-h">
+  <div class="wrap">
+    <p class="eyebrow">The challenge</p>
+    <h2 id="problem-h">Clubs recruit beginners faster than they keep them</h2>
+    <p class="intro">Taster days and starter courses bring new golfers in. Too many drift away before they ever become members.</p>
+    <div class="grid g4">
+      <div class="card"><h3>Progress is invisible</h3><p>It lives on paper or in the Club Pro's head, so beginners can't see themselves improving.</p></div>
+      <div class="card"><h3>They drift away quietly</h3><p>There's no early warning that someone has stopped playing before renewal comes round.</p></div>
+      <div class="card"><h3>The next step is unclear</h3><p>Players don't know what it takes to move from the academy to the full course.</p></div>
+      <div class="card"><h3>Conversion isn't measured</h3><p>Turning academy players into members is the real prize, and few clubs can show it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2 id="how-h">A pathway up the course, one stage at a time</h2>
+    <p class="intro">Your academy players work through Golf Pathway, a scheme built on short-format golf. Each stage has three tiers, each with its own colour. Every round a player logs can earn the next tier, worked out automatically from their scorecard.</p>
+    <div class="grid g3">
+      <div class="card stage-card"><span class="num">1</span><p class="label">Stage 1</p><h3>First 3 holes</h3><p>Short, friendly targets, and a first tier for finishing a round.</p>
+        <ul class="chips" aria-label="Stage 1 tiers"><li><i style="background:var(--mint)"></i>Mint</li><li><i style="background:var(--fern)"></i>Fern</li><li><i style="background:var(--forest)"></i>Forest</li></ul></div>
+      <div class="card stage-card"><span class="num">2</span><p class="label">Stage 2</p><h3>First 6 holes</h3><p>Longer rounds, with a little more asked of each hole.</p>
+        <ul class="chips" aria-label="Stage 2 tiers"><li><i style="background:var(--sky)"></i>Sky</li><li><i style="background:var(--cobalt)"></i>Cobalt</li><li><i style="background:var(--indigo)"></i>Indigo</li></ul></div>
+      <div class="card stage-card"><span class="num">3</span><p class="label">Stage 3</p><h3>First 9 holes</h3><p>A full nine. Reach the top tier and the next scheme opens.</p>
+        <ul class="chips" aria-label="Stage 3 tiers"><li><i style="background:var(--bronze)"></i>Bronze</li><li><i style="background:var(--silver)"></i>Silver</li><li><i style="background:var(--gold)"></i>Gold</li></ul></div>
+    </div>
+    <div class="card gems-card">
+      <h3>Then Golf Gems</h3>
+      <p>The advanced scheme: nine holes and nine gem tiers, from Quartz to Diamond, each asking a little less over par than the one before.</p>
+      <ul class="chips" aria-label="Golf Gems tiers">
+        <li><i style="background:#E7A3B8"></i>Quartz</li><li><i style="background:#F0A63A"></i>Topaz</li><li><i style="background:#2E9C6C"></i>Jade</li>
+        <li><i style="background:#8E5CC4"></i>Amethyst</li><li><i style="background:#1D4FA8"></i>Sapphire</li><li><i style="background:#B3123A"></i>Ruby</li>
+        <li><i style="background:#4DB8B0"></i>Opal</li><li><i style="background:#E4D2A8"></i>Pearl</li><li><i style="background:#BFE6F7"></i>Diamond</li>
+      </ul>
+    </div>
+    <p class="note">Targets are set as strokes over par, so they work on any club's holes. Your club tells players which tees they play from, and the app shows it when they log a round.</p>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="players-h">
+  <div class="wrap">
+    <p class="eyebrow">For players</p>
+    <h2 id="players-h">A reason to come back next week</h2>
+    <p class="intro">Everything a beginner needs to keep playing between lessons, on the phone in their pocket.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Log on the course</h3><p>Hole by hole on a phone, in a couple of minutes.</p></div>
+      <div class="card"><h3>Earn awards</h3><p>A new tier arrives straight away, with a celebration.</p></div>
+      <div class="card"><h3>See the progress</h3><p>Every tier earned, a scores chart and personal bests.</p></div>
+      <div class="card"><h3>Play with friends</h3><p>Groups show how others in the intake are getting on.</p></div>
+      <div class="card"><h3>Know the next step</h3><p>The target for the next tier is always on screen.</p></div>
+      <div class="card"><h3>Any smartphone</h3><p>Added to the home screen, no app store needed. Always free for players.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="club-pro" aria-labelledby="pro-h">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">For the Club Pro</p>
+      <h2 id="pro-h">Less admin. Better-targeted coaching.</h2>
+      <ul class="feature-list">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Players do the scoring</b><span>Awards are worked out automatically. No spreadsheets.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>See who needs you</b><span>"Needs your attention" shows who has stalled or gone quiet, with a one-line reason.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>See who to congratulate</b><span>The Dashboard shows the tiers earned each week, and who earned them.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>A Pro's Tip on every hole</b><span>Write a short tip for any hole. Players see it as they score that hole.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Find any player in two taps</b><span>On phone, iPad or computer.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Add a whole intake at once</b><span>Paste a list of names and emails, and each player starts in the right place.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Stay in control</b><span>Amend a score, with a record of who changed what.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b>Your club, your look</b><span>Players see your club's name and logo on every screen.</span></div></li>
+      </ul>
+    </div>
+    <figure style="margin:0">
+      <div class="dash" role="img" aria-label="Illustration of the Club Pro's Dashboard: rounds and tiers earned each week, and a short Needs your attention list">
+        <div aria-hidden="true">
+          <h4>Dashboard</h4>
+          <p class="sub">Last 4 weeks: 46 rounds · 11 tiers earned</p>
+          <div class="wk">
+            <div><span class="medal">2</span><span class="bar" style="height:45%"></span></div>
+            <div><span class="medal">3</span><span class="bar" style="height:60%"></span></div>
+            <div><span class="medal">2</span><span class="bar" style="height:52%"></span></div>
+            <div><span class="medal">4</span><span class="bar" style="height:80%"></span></div>
+          </div>
+          <div class="wk-labels"><span>w/c 26 Oct</span><span>2 Nov</span><span>9 Nov</span><span>16 Nov</span></div>
+          <div class="attn">
+            <p><strong>Needs your attention</strong><span></span></p>
+            <p><span>Gone quiet</span><span>3 players</span></p>
+            <p><span>One good round away</span><span>4 players</span></p>
+            <p><span>Everyone else</span><span>21 players</span></p>
+          </div>
+        </div>
+      </div>
+      <figcaption class="caption">Illustration with invented figures.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sand" aria-labelledby="value-h">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">For the club</p>
+      <h2 id="value-h">One new member pays for it</h2>
+      <p class="intro" style="margin-bottom:0;color:var(--ink)">An academy is worth the members it produces. Keeping one extra academy player for a second season covers the cost of Academy Membership. Turning one into a full member covers it several times over. And because every round is recorded, your club can finally show how many beginners stay, and how many become members.</p>
+    </div>
+    <div>
+      <div class="grid g2">
+        <div class="card"><p class="stat">£1,181</p><p>average golf club membership fee in England, each year</p></div>
+        <div class="card"><p class="stat">£295</p><p>a year for an academy of up to 12 players</p></div>
+      </div>
+      <p class="source" style="margin:14px 0 0">Membership fee: England Golf figure, reported by GolfMagic.</p>
+    </div>
+  </div>
+</section>
+
+<section id="prices" class="alt" aria-labelledby="prices-h">
+  <div class="wrap">
+    <p class="eyebrow">Prices</p>
+    <h2 id="prices-h">Pay for places, not heads</h2>
+    <p class="intro">One price a year for your club, set by the size of your academy. Players never pay.</p>
+    <div class="grid g4">
+      <div class="card price-card"><p class="band">Starter</p><p class="players">Up to 12 players</p><p class="price">£295</p><p class="per">a year</p></div>
+      <div class="card price-card"><p class="band">Small academy</p><p class="players">13 to 25 players</p><p class="price">£403</p><p class="per">a year</p></div>
+      <div class="card price-card"><p class="band">Academy</p><p class="players">26 to 35 players</p><p class="price">£478</p><p class="per">a year</p></div>
+      <div class="card price-card"><p class="band">Large academy</p><p class="players">36 to 50 players</p><p class="price">£578</p><p class="per">a year</p></div>
+    </div>
+    <ul class="rules">
+      <li>Prices are per club, per year, excluding VAT. VAT is added only if it applies.</li>
+      <li>Swap players freely: a player who leaves frees a place for the next.</li>
+      <li>Invitations, removed players and parents don't count towards your band.</li>
+      <li>If your academy outgrows its band, you move up and pay the difference. Move down a band at renewal.</li>
+      <li>More than 50 players? <a href="#contact">Talk to us.</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="families" aria-labelledby="fam-h">
+  <div class="wrap">
+    <p class="eyebrow">Safe for families</p>
+    <h2 id="fam-h">Built for juniors, parents and welfare officers</h2>
+    <p class="intro">Juniors are a growing part of every academy. The app is built around the safeguards clubs and parents expect.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Parental agreement first</h3><p>A junior can't join until the club has recorded a parent or carer's agreement.</p></div>
+      <div class="card"><h3>Parents kept informed</h3><p>A parent or carer is told when a junior is invited.</p></div>
+      <div class="card"><h3>Welfare officer view</h3><p>Your welfare or safeguarding officer can see who is linked to each junior, read only.</p></div>
+      <div class="card"><h3>No public leaderboards</h3><p>Group-mates see names and tier colours only.</p></div>
+      <div class="card"><h3>Pause, don't delete</h3><p>A club can pause a player's access while it looks into a concern. Nothing is deleted, and a junior's parents are told.</p></div>
+      <div class="card"><h3>UK GDPR in writing</h3><p>A data processing agreement with every club. The data is held in Europe.</p></div>
+    </div>
+    <p class="note">Read our <a href="https://ga.golfinstitute.uk/privacy">Privacy Notice</a>, the <a href="https://ga.golfinstitute.uk/privacy/juniors">Junior Privacy Summary</a> and the <a href="https://ga.golfinstitute.uk/terms">Member Terms</a>.</p>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="found-h">
+  <div class="wrap">
+    <div class="founding">
+      <p class="eyebrow" style="color:#efe6d2">Founding clubs</p>
+      <h2 id="found-h">For the first 10 clubs to join</h2>
+      <ul>
+        <li>Your band prices fixed for 2 licence years, including if you move up a band</li>
+        <li>Set-up free, done alongside your Club Pro</li>
+        <li>A say in what we build next</li>
+      </ul>
+      <p class="small">In return: a short case study of your academy at the end of the season.</p>
+      <a class="btn" href="#contact">Talk to us about becoming a founding club</a>
+    </div>
+  </div>
+</section>
+
+<section id="contact" aria-labelledby="contact-h">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Getting started</p>
+      <h2 id="contact-h">Set up this winter, ready for the spring intake</h2>
+      <p class="intro" style="margin-bottom:0">We set up your club, scorecard, scheme and logo with your Club Pro over the winter, so your first beginners are logging rounds from March. Ask for a 20-minute demo on a phone, and we'll show you the app with your own club's logo.</p>
+    </div>
+    <div class="contact-card">
+      <dl>
+        <dt>Contact</dt><dd>Ann Brown, Product Manager</dd>
+        <dt>Phone</dt><dd><a href="tel:+447747765865">07747 765865</a></dd>
+        <dt>Email</dt><dd><a href="mailto:admin@golfinstitute.uk">admin@golfinstitute.uk</a></dd>
+      </dl>
+      <a class="btn btn-primary" href="mailto:admin@golfinstitute.uk?subject=Academy%20Membership%20demo">Email to book a demo</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Academy Membership is provided by Connectis Limited, registered in England and Wales, company number 04507619. Registered office: East Meats, White Knowle, Chinley, Derbyshire, SK23 6EA. ICO registration ZC288788.</p>
+    <p>This page uses no cookies and no tracking.</p>
+    <div class="links">
+      <a href="https://ga.golfinstitute.uk/privacy">Privacy Notice</a>
+      <a href="https://ga.golfinstitute.uk/terms">Member Terms</a>
+      <a href="https://ga.golfinstitute.uk">Sign in to the app</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
